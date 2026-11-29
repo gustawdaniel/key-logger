@@ -9,13 +9,13 @@
         <string>/usr/local/bin/rust-keylogger</string>
     </array>
     <key>WorkingDirectory</key>
-    <string>/tmp</string>
+    <string>REPLACE_HOME/.local/share/rust-keylogger</string>
     <key>EnvironmentVariables</key>
     <dict>
         <key>KEYLOGGER_DB_PATH</key>
-        <string>/tmp/keylog.db</string>
+        <string>REPLACE_HOME/.local/share/rust-keylogger/keylog.db</string>
         <key>KEYLOGGER_BLACKLIST_PATH</key>
-        <string>/tmp/blacklist.txt</string>
+        <string>REPLACE_HOME/.config/rust-keylogger/blacklist.txt</string>
     </dict>
     <key>RunAtLoad</key>
     <true/>

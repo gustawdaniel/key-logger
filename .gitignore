@@ -13,4 +13,7 @@ build/
 dist/
 *.log
 *.lock
+# ...ale Cargo.lock binarki MUSI być w repo: CI buduje z --locked,
+# więc bez niego build pada („lock file needs to be generated”).
+!Cargo.lock
 *.db

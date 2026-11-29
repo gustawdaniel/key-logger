@@ -27,6 +27,12 @@ fn load_blacklist() -> Vec<String> {
         println!("[rust-keylogger] Wczytano {} wzorców czarnej listy z: {}", list.len(), path.display());
         list
     } else {
+        // Bez pliku keylogger działa, ale zapisuje wszystko — mówimy o tym głośno,
+        // bo „cichy brak” blacklisty wygląda jak poprawna konfiguracja.
+        println!(
+            "[rust-keylogger] Brak pliku blacklisty ({}). Zapisuję wszystkie okna; utwórz plik, np. z blacklist.example.txt.",
+            path.display()
+        );
         Vec::new()
     }
 }

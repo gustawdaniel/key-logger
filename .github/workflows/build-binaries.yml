@@ -1,0 +1,76 @@
+name: Build and Release Keylogger Binaries
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Build Linux Binaries (amd64, arm64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Build binaries in Docker
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for arch in amd64 arm64; do
+            echo "== Building linux/${arch}"
+            docker run --rm --platform "linux/${arch}" \
+              -v "${PWD}:/workspace" \
+              -w /workspace/rust-keylogger-xinput2 \
+              -e CARGO_TARGET_DIR=/tmp/target \
+              rust:1-alpine \
+              sh -c 'apk add --no-cache build-base >/dev/null && \
+                     cargo build --release 2>&1 | tail -20 && \
+                     cp /tmp/target/release/rust-keylogger /workspace/dist/keylogger-linux-'"${arch}"' && \
+                     chmod 755 /workspace/dist/keylogger-linux-'"${arch}"''
+          done
+          file dist/keylogger-linux-*
+
+      - name: Upload binaries to Release
+        if: github.event_name == 'release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" dist/keylogger-linux-* --clobber
+
+  build-macos:
+    name: Build macOS Binaries (arm64, amd64)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Rust Targets
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Build binaries
+        run: |
+          set -euo pipefail
+          cd rust-keylogger-rdev
+          mkdir -p ../dist
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            echo "== Building ${target}"
+            cargo build --release --locked --target "${target}"
+          done
+          cp target/aarch64-apple-darwin/release/rust-keylogger-rdev ../dist/keylogger-darwin-arm64
+          cp target/x86_64-apple-darwin/release/rust-keylogger-rdev ../dist/keylogger-darwin-amd64
+          file ../dist/keylogger-darwin-*
+
+      - name: Upload binaries to Release
+        if: github.event_name == 'release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" dist/keylogger-darwin-* --clobber

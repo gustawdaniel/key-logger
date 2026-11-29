@@ -1,17 +1,17 @@
 {
   "target": "key-logger",
   "repo": "gustawdaniel/key-logger",
-  "monorepo_sha": "4abd2bc383440f23046e7e156dd0cb82701a4f1e",
-  "monorepo_tag": "v2026.11.1",
-  "monorepo_ref": "v2026.11.1",
-  "timestamp": "2026-11-09T16:59:08.134487+00:00",
-  "files_count": 64,
-  "total_size_bytes": 419477,
+  "monorepo_sha": "ec6ed2868ae21807a02cbfa4caf8e3050d6ae2cd",
+  "monorepo_tag": "v2026.11.15",
+  "monorepo_ref": "v2026.11.15",
+  "timestamp": "2026-11-29T09:10:52.956303+00:00",
+  "files_count": 69,
+  "total_size_bytes": 447686,
   "files": [
     {
       "path": ".gitignore",
-      "size": 176,
-      "sha256": "5337e40b0dffbe55f0779ea1f8f9168fe48013a68029db594361d4a94e712009"
+      "size": 326,
+      "sha256": "34ea84eed88223a50c9b1cd287d4d84dc1b1e34c118f93b9415d008f381cf578"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -40,8 +40,8 @@
     },
     {
       "path": "com.brain.keylogger.plist.example",
-      "size": 718,
-      "sha256": "94b28c1fad9e27887055b21d200fe63bb875d32a83e4eac0eacfa95635fc352d"
+      "size": 821,
+      "sha256": "bd50768b7b21bb64ee2502c0320599a7fac315f642f3922cb91c3e7f831940c8"
     },
     {
       "path": "com.brain.keystroke-forwarder.plist.example",
@@ -64,9 +64,14 @@
       "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
     },
     {
+      "path": "rust-keylogger-xinput2/Cargo.lock",
+      "size": 9433,
+      "sha256": "3537267b341f1b4f3d15b13f42e14b251b084146f98a446872343b5c6c11ce19"
+    },
+    {
       "path": "rust-keylogger-xinput2/Cargo.toml",
-      "size": 153,
-      "sha256": "eff8968515d409a3c812e2dd9d6d5ed68b43194bb167fae0ad60e79a44e43c68"
+      "size": 191,
+      "sha256": "76d1fe73d1d349d96042dade9d2d50a8b1c85dd97ab3aa12aeb1ada0caa949db"
     },
     {
       "path": "rust-keylogger-xinput2/README.md",
@@ -75,8 +80,8 @@
     },
     {
       "path": "rust-keylogger-xinput2/build.rs",
-      "size": 157,
-      "sha256": "d77f8898c032008663e1795ef619b0ad28e77cde0151c880d51e2304b9ceb389"
+      "size": 243,
+      "sha256": "e9cb32482b00a15886886a09cd100da3328b22e9321468e6bfc79aa844f1135a"
     },
     {
       "path": "rust-keylogger-xinput2/keylogger.service",
@@ -85,8 +90,8 @@
     },
     {
       "path": "rust-keylogger-xinput2/src/db.rs",
-      "size": 11923,
-      "sha256": "1a964dda22b3e7b6cfb58614d23eed9d7faafa29aa6fb70ad3011acd8ee8dd43"
+      "size": 12276,
+      "sha256": "bcc554b7360b1d3fe67b0d596ed4916247a1008ca27072c496091f3493b6a2f2"
     },
     {
       "path": "rust-keylogger-xinput2/src/details.rs",
@@ -117,6 +122,11 @@
       "path": "rust-keylogger-evdev/.gitignore",
       "size": 7,
       "sha256": "c97ecfda4d205190b973232dcfdb0c29748521c2534dd866bcc782f30b086738"
+    },
+    {
+      "path": "rust-keylogger-evdev/Cargo.lock",
+      "size": 2491,
+      "sha256": "c1989db752c7e5d0088a17adc18b966292bba7299ee19030a6ba5a69e3435c71"
     },
     {
       "path": "rust-keylogger-evdev/Cargo.toml",
@@ -274,6 +284,11 @@
       "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
     },
     {
+      "path": "rust-keylogger-inputs/Cargo.lock",
+      "size": 384,
+      "sha256": "4be2e561f8944f8b7685600c29b771309313c4e12747f83956604231633465f8"
+    },
+    {
       "path": "rust-keylogger-inputs/Cargo.toml",
       "size": 202,
       "sha256": "9e50c941ab37b47a5d30a27772b8795f4cd13ea3fe16b989a6f40d61bb968361"
@@ -304,9 +319,19 @@
       "sha256": "738eaad196ae4423290541f16e1c4a5c72046a95e66f62df71e79f659a332aa6"
     },
     {
+      "path": ".github/workflows/build-binaries.yml",
+      "size": 2544,
+      "sha256": "9c9afd36e034c16157458b6c0de409c5cb7c3bc5f0e702e41307cbf26feb9e0a"
+    },
+    {
       "path": "rust-keylogger-rdev/.gitignore",
       "size": 7,
       "sha256": "c97ecfda4d205190b973232dcfdb0c29748521c2534dd866bcc782f30b086738"
+    },
+    {
+      "path": "rust-keylogger-rdev/Cargo.lock",
+      "size": 12274,
+      "sha256": "201a9722cf22a6676efdbf414e0cce1c6cbf06d6b0dfa70f713a2b4dd512dd8f"
     },
     {
       "path": "rust-keylogger-rdev/Cargo.toml",
@@ -315,8 +340,8 @@
     },
     {
       "path": "rust-keylogger-rdev/src/db.rs",
-      "size": 11403,
-      "sha256": "55b59e19f89fb39ec935d1bf18bac1e9580c35f8fbe9b431b7045d8ad5d2601c"
+      "size": 11756,
+      "sha256": "d080b1401f93adc8616ffc39cb007cb45a1a2bffc82f43c90c77dc1a461df774"
     },
     {
       "path": "rust-keylogger-rdev/src/events.rs",
