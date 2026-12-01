@@ -129,10 +129,11 @@ Szczegółowy opis architektury ochrony prywatności i procedur bezpieczeństwa 
 👉 **[Pełna Dokumentacja Bezpieczeństwa i Anonimizacji (docs/SECURITY_AND_ANONYMIZATION.md)](docs/SECURITY_AND_ANONYMIZATION.md)**
 
 ### Kluczowe zasady:
-1. **Brak haseł w repozytorium:** Czarna lista haseł (`~/.config/rust-keylogger/blacklist.txt`) znajduje się poza gitem, chroniona uprawnieniami `chmod 600`.
-2. **Zero-Delay Live Stream (0 ms):** Dzięki algorytmowi *lookahead prefix matching* zwykłe wpisywanie znaków trafia do bazy natychmiast, a buforowane w pamięci RAM są wyłącznie znaki będące początkiem zdefiniowanego hasła.
-3. **Niszczenie w pamięci RAM:** Po wykryciu całego hasła znaki są bezpowrotnie usuwane z RAM — do SQLite ani ClickHouse nie trafia ani jeden bajt.
-4. **Skrypt czyszczący historię:** Narzędzie `scripts/scrub_secrets.py` pozwala w dowolnym momencie przeskanować i usunąć wybrane hasła z istniejących baz SQLite oraz ClickHouse (`ALTER TABLE ... DELETE`).
+1. **Natywna ochrona na macOS (`IsSecureEventInputEnabled`):** Na macOS daemon `rust-keylogger-rdev` automatycznie odpytuje systemowe API Carbon (`IsSecureEventInputEnabled`). W momencie wpisywania haseł w dowolnym polu systemowym (kropki w Safari/Chrome, 1Password, Bitwarden, `sudo` w terminalu, okna logowania macOS), rejestrowanie klawiszy jest natychmiast i bezwarunkowo wyłączane.
+2. **Brak haseł w repozytorium:** Czarna lista haseł (`~/.config/rust-keylogger/blacklist.txt`) znajduje się poza gitem, chroniona uprawnieniami `chmod 600`.
+3. **Zero-Delay Live Stream (0 ms):** Dzięki algorytmowi *lookahead prefix matching* zwykłe wpisywanie znaków trafia do bazy natychmiast, a buforowane w pamięci RAM są wyłącznie znaki będące początkiem zdefiniowanego hasła.
+4. **Niszczenie w pamięci RAM:** Po wykryciu całego hasła znaki są bezpowrotnie usuwane z RAM — do SQLite ani ClickHouse nie trafia ani jeden bajt.
+5. **Skrypt czyszczący historię:** Narzędzie `scripts/scrub_secrets.py` pozwala w dowolnym momencie przeskanować i usunąć wybrane hasła z istniejących baz SQLite oraz ClickHouse (`ALTER TABLE ... DELETE`).
 
 ---
 

@@ -12,11 +12,34 @@ from typing import Optional
 import json
 import os
 import sqlite3
+from pathlib import Path
 import socket
 import sys
 import time
 import urllib.request
 from collections import Counter
+
+# ---------- Auto-load configuration ----------
+def _load_env_file():
+    for candidate in [
+        Path.home() / ".config" / "hyperself" / "env",
+        Path.home() / ".config" / "brain" / "env",
+    ]:
+        if candidate.exists():
+            try:
+                with open(candidate, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith("#") and "=" in line:
+                            k, v = line.split("=", 1)
+                            k = k.strip()
+                            v = v.strip().strip("'\"")
+                            if k not in os.environ:
+                                os.environ[k] = v
+            except Exception:
+                pass
+
+_load_env_file()
 
 # ---------- Konfiguracja ----------
 OTLP_LOGS_ENDPOINT    = os.getenv("OTLP_LOGS_URL",    "http://127.0.0.1:4318/v1/logs")

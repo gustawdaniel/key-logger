@@ -122,9 +122,24 @@ fn map_key(key: Key) -> (String, u32) {
     }
 }
 
+#[cfg(target_os = "macos")]
+#[link(name = "Carbon", kind = "framework")]
 unsafe extern "C" {
     fn CGPreflightListenEventAccess() -> bool;
     fn CGRequestListenEventAccess() -> bool;
+    fn IsSecureEventInputEnabled() -> libc::c_uchar;
+}
+
+#[inline]
+pub fn is_secure_input_active() -> bool {
+    #[cfg(target_os = "macos")]
+    {
+        unsafe { IsSecureEventInputEnabled() != 0 }
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        false
+    }
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -146,7 +161,24 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     db::start_db_thread(rx);
 
+    let mut was_secure_input_active = false;
+
     let callback = move |event: Event| {
+        // macOS Secure Event Input detection:
+        // When typing into password fields, lock screen, 1Password, sudo, etc.,
+        // macOS enables IsSecureEventInputEnabled().
+        // We drop keystrokes immediately so passwords are never logged or stored.
+        if is_secure_input_active() {
+            if !was_secure_input_active {
+                eprintln!("[rust-keylogger-rdev] 🔒 Wykryto tryb bezpiecznego wprowadzania hasła (IsSecureEventInputEnabled) — wstrzymano rejestrowanie klawiszy");
+                was_secure_input_active = true;
+            }
+            return;
+        } else if was_secure_input_active {
+            eprintln!("[rust-keylogger-rdev] 🔓 Zakończono tryb bezpiecznego wprowadzania hasła — wznowiono rejestrowanie klawiszy");
+            was_secure_input_active = false;
+        }
+
         let (event_type, key) = match event.event_type {
             EventType::KeyPress(k) => ("PRESS", k),
             EventType::KeyRelease(k) => ("RELEASE", k),

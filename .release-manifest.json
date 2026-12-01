@@ -1,12 +1,12 @@
 {
   "target": "key-logger",
   "repo": "gustawdaniel/key-logger",
-  "monorepo_sha": "ec6ed2868ae21807a02cbfa4caf8e3050d6ae2cd",
-  "monorepo_tag": "v2026.11.15",
-  "monorepo_ref": "v2026.11.15",
-  "timestamp": "2026-11-29T09:10:52.956303+00:00",
+  "monorepo_sha": "796d1e8facfb7be255800296c30fc4b704f3b5d6",
+  "monorepo_tag": "v2026.12.1",
+  "monorepo_ref": "v2026.12.1",
+  "timestamp": "2026-12-01T12:19:40.206549+00:00",
   "files_count": 69,
-  "total_size_bytes": 447686,
+  "total_size_bytes": 450159,
   "files": [
     {
       "path": ".gitignore",
@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "size": 10824,
-      "sha256": "1fdf57a598e8348836ca6f6005054cb8b27267247503ea9b6540a8e3d6a149e2"
+      "size": 11214,
+      "sha256": "01f2f2c2055faf7d9d0de48b7ac126d16fa572a85368f187b8c4249c9e9a71e6"
     },
     {
       "path": "SECURITY.md",
@@ -310,8 +310,8 @@
     },
     {
       "path": "scripts/keystroke-otlp-forwarder.py",
-      "size": 11204,
-      "sha256": "fc11381a9413ce535c1c40cc54dd75d15aae6e6042fda8ea37c49062bf9d9ac9"
+      "size": 12029,
+      "sha256": "6f04fe012eb30dd6d89e59c24be1732a673eb34026e83dcc6b91676543754ba5"
     },
     {
       "path": "scripts/scrub_secrets.py",
@@ -320,8 +320,8 @@
     },
     {
       "path": ".github/workflows/build-binaries.yml",
-      "size": 2544,
-      "sha256": "9c9afd36e034c16157458b6c0de409c5cb7c3bc5f0e702e41307cbf26feb9e0a"
+      "size": 2580,
+      "sha256": "3e261ca340240175b3505b551f6086fa41bb842e506694f5c093214dc2b402ac"
     },
     {
       "path": "rust-keylogger-rdev/.gitignore",
@@ -350,8 +350,8 @@
     },
     {
       "path": "rust-keylogger-rdev/src/main.rs",
-      "size": 6307,
-      "sha256": "0e93419bf2d88c0e983810488b6c9fb581e582dc68ab4440af2e3ed357829d1d"
+      "size": 7529,
+      "sha256": "ed43f7c54c5c591efc1a07924af837959467327d5aa65ae60589d1f058bf38f8"
     }
   ]
 }
