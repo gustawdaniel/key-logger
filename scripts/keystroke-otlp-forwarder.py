@@ -75,6 +75,20 @@ def load_blacklist() -> list[str]:
             pass
     return []
 
+_last_error = {"text": "", "at": 0.0, "skipped": 0}
+
+
+def log_error(text: str) -> None:
+    """Ten sam błąd (np. brak sieci) najwyżej raz na 10 minut, żeby log nie puchł."""
+    now = time.monotonic()
+    if text == _last_error["text"] and now - _last_error["at"] < 600:
+        _last_error["skipped"] += 1
+        return
+    skipped = f" (pominięto {_last_error['skipped']} powtórzeń)" if _last_error["skipped"] else ""
+    print(f"{time.strftime('%F %T')} {text}{skipped}", file=sys.stderr, flush=True)
+    _last_error.update(text=text, at=now, skipped=0)
+
+
 # ---------- OTLP helpers ----------
 
 def _resource():
@@ -296,7 +310,7 @@ def main():
                     ok = send_keystroke_log(row_id, ts_ms, event_type, key_name, keycode)
                 except Exception as e:
                     ok = False
-                    print(f"[log] Błąd wysyłania: {e}", file=sys.stderr)
+                    log_error(f"[log] Błąd wysyłania: {e}")
                 if not ok:
                     # nie przesuwamy pozycji: to zdarzenie i następne pójdą przy kolejnej próbie
                     break
@@ -315,9 +329,9 @@ def main():
             # --- Wyślij metryki co METRICS_INTERVAL ---
             now = time.monotonic()
             if now - last_metrics_time >= METRICS_INTERVAL:
+                last_metrics_time = now  # także po błędzie: następna próba dopiero za METRICS_INTERVAL
                 send_keystroke_metrics(metrics_window)
                 metrics_window = []
-                last_metrics_time = now
 
         except sqlite3.OperationalError as e:
             print(f"[db] SQLite error: {e} — próba ponownego połączenia...", file=sys.stderr)
@@ -328,7 +342,7 @@ def main():
             time.sleep(5)
             conn = open_db()
         except Exception as e:
-            print(f"[main] Nieoczekiwany błąd: {e}", file=sys.stderr)
+            log_error(f"[main] Nieoczekiwany błąd: {e}")
 
         time.sleep(POLL_INTERVAL)
 

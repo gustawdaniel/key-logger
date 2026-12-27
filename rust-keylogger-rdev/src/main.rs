@@ -5,6 +5,7 @@ use std::sync::mpsc;
 use rdev::{listen, Event, EventType, Key};
 
 mod db;
+mod filter;
 mod events;
 
 use events::KeyEvent;
@@ -186,7 +187,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         };
 
         let (key_name, keycode) = map_key(key);
-        eprintln!("[DEBUG-TAP] {} {} (code={})", event_type, key_name, keycode);
 
         let key_event = KeyEvent {
             event_type,

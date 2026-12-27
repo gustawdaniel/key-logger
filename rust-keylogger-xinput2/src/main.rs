@@ -7,6 +7,7 @@ mod details;
 mod evdev_logger;
 mod events;
 mod db;
+mod filter;
 
 fn acquire_lock() -> Result<File, Box<dyn Error>> {
     let lock_path = format!("{}/rust-keylogger-xinput2.lock", std::env::temp_dir().display());

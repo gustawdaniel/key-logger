@@ -1,12 +1,12 @@
 {
   "target": "key-logger",
   "repo": "gustawdaniel/key-logger",
-  "monorepo_sha": "796d1e8facfb7be255800296c30fc4b704f3b5d6",
-  "monorepo_tag": "v2026.12.1",
-  "monorepo_ref": "v2026.12.1",
-  "timestamp": "2026-12-01T12:19:40.206549+00:00",
-  "files_count": 69,
-  "total_size_bytes": 450159,
+  "monorepo_sha": "d566113b7a269ec4c1eff603d693b416f6850f4b",
+  "monorepo_tag": null,
+  "monorepo_ref": "HEAD",
+  "timestamp": "2026-12-27T12:40:03.700258+00:00",
+  "files_count": 71,
+  "total_size_bytes": 460435,
   "files": [
     {
       "path": ".gitignore",
@@ -90,8 +90,8 @@
     },
     {
       "path": "rust-keylogger-xinput2/src/db.rs",
-      "size": 12276,
-      "sha256": "bcc554b7360b1d3fe67b0d596ed4916247a1008ca27072c496091f3493b6a2f2"
+      "size": 7664,
+      "sha256": "0a5d721afe460227f0d81918d18764c392c4e60ec48cfa383c4511552c902994"
     },
     {
       "path": "rust-keylogger-xinput2/src/details.rs",
@@ -109,9 +109,14 @@
       "sha256": "e1df6cef09dc64e3f1427bc51758366706f94316e3032ce24bc6771b78dc0099"
     },
     {
+      "path": "rust-keylogger-xinput2/src/filter.rs",
+      "size": 8429,
+      "sha256": "7c4f2f2540a5bb8f57c6c4b37bdbceb04e081883128060854b255c36bfb4afc3"
+    },
+    {
       "path": "rust-keylogger-xinput2/src/main.rs",
-      "size": 1260,
-      "sha256": "1d40c570ad20b266d91df9e181b1721695558024cac60b86b9c328a7966c67fd"
+      "size": 1272,
+      "sha256": "f5e1427788f9fbec53afcdbaaf6dd8f60a04602d67f3521872ec9392441e2ce2"
     },
     {
       "path": "rust-keylogger-xinput2/src/x11_logger.rs",
@@ -150,8 +155,8 @@
     },
     {
       "path": "svelte-dashboard/Dockerfile",
-      "size": 1407,
-      "sha256": "be91d7fc49eef0e0e9c51d463ab33c2f35241d29be67866b76f6ca4d2bd73e1f"
+      "size": 2110,
+      "sha256": "2fea09f417d9ce3a1028d438b5c2466a3e77b508d5121db9d667be7838045a87"
     },
     {
       "path": "svelte-dashboard/README.md",
@@ -170,8 +175,8 @@
     },
     {
       "path": "svelte-dashboard/package.json",
-      "size": 984,
-      "sha256": "b62f979fcb6e92c5c2cb712e9b73199c272b182664024eaeab406df790d56c8e"
+      "size": 1019,
+      "sha256": "ca959a6db6551af102057678e6f4f6d7970acd0f327e0bef000982b294fc20b3"
     },
     {
       "path": "svelte-dashboard/pnpm-lock.yaml",
@@ -199,11 +204,6 @@
       "sha256": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9"
     },
     {
-      "path": "svelte-dashboard/scripts/init_keystroke_hourly_summary.sql",
-      "size": 2134,
-      "sha256": "54e0280aa0ee2a9ebe4c3e3003221e99471c031d7e6a9c71dd4be5f00f7f45ae"
-    },
-    {
       "path": "svelte-dashboard/src/app.css",
       "size": 1009,
       "sha256": "50628f874f8ddf25328ada0a00d9aa869827637bbd10d212ea903c79e520938c"
@@ -217,6 +217,11 @@
       "path": "svelte-dashboard/src/app.html",
       "size": 331,
       "sha256": "824aebe3df873b559437d5e9dbf97f09f35c3b006608950cb582bcfbeae85faa"
+    },
+    {
+      "path": "svelte-dashboard/src/hooks.server.js",
+      "size": 2224,
+      "sha256": "c80b82f85d91aa1674814f83fb319a94dd3f630c0321891bb0b5ad454afa8e07"
     },
     {
       "path": "svelte-dashboard/src/lib/backend.js",
@@ -310,13 +315,13 @@
     },
     {
       "path": "scripts/keystroke-otlp-forwarder.py",
-      "size": 12029,
-      "sha256": "6f04fe012eb30dd6d89e59c24be1732a673eb34026e83dcc6b91676543754ba5"
+      "size": 12640,
+      "sha256": "961c39d5cfc7c1193779a339ce0f9686b23831aec664becac7c519f7007e0f77"
     },
     {
       "path": "scripts/scrub_secrets.py",
-      "size": 5668,
-      "sha256": "738eaad196ae4423290541f16e1c4a5c72046a95e66f62df71e79f659a332aa6"
+      "size": 6487,
+      "sha256": "d2b3ae7cef4f3b2c26ff74bc1da93a71825df2c9980739cffbccc0cb0c0c2b72"
     },
     {
       "path": ".github/workflows/build-binaries.yml",
@@ -340,8 +345,8 @@
     },
     {
       "path": "rust-keylogger-rdev/src/db.rs",
-      "size": 11756,
-      "sha256": "d080b1401f93adc8616ffc39cb007cb45a1a2bffc82f43c90c77dc1a461df774"
+      "size": 7585,
+      "sha256": "dcef3ad9ce5a5ad674ee4fc9c3d2a3060c76a02efb1b6514144254b9b4f98846"
     },
     {
       "path": "rust-keylogger-rdev/src/events.rs",
@@ -349,9 +354,14 @@
       "sha256": "e1df6cef09dc64e3f1427bc51758366706f94316e3032ce24bc6771b78dc0099"
     },
     {
+      "path": "rust-keylogger-rdev/src/filter.rs",
+      "size": 8429,
+      "sha256": "7c4f2f2540a5bb8f57c6c4b37bdbceb04e081883128060854b255c36bfb4afc3"
+    },
+    {
       "path": "rust-keylogger-rdev/src/main.rs",
-      "size": 7529,
-      "sha256": "ed43f7c54c5c591efc1a07924af837959467327d5aa65ae60589d1f058bf38f8"
+      "size": 7460,
+      "sha256": "707daf7b34a164bfd1c4cc2930201c06cd3e24fb97a4f988eb05b20c129c1b77"
     }
   ]
 }
